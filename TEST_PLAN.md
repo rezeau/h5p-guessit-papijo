@@ -1,5 +1,19 @@
 # Test Plan
 
+## 1.9.5 release preparation verification
+
+- All 162 automated tests pass, including composition-session regression tests
+  for accented and decomposed letters, successive fields, duplicate completion
+  events, deletion, and locked fields.
+- All 51 manual acceptance checks passed on desktop, Samsung phone, and Samsung
+  tablet, including predictive text ON and OFF. A brief interval between
+  successive mobile letters is accepted.
+- Lint, production build, npm audit, and diff checks pass. The production bundle
+  contains no temporary keyboard diagnostic code.
+- Version metadata is consistent at 1.9.5, with H5P major/minor 1.9 and Core API
+  1.28 unchanged. Manual packaging and packaged-library acceptance testing remain
+  pending.
+
 ## 1.9.4 refinement verification
 
 - All 152 automated tests pass.

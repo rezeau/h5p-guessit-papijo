@@ -34,7 +34,7 @@ order draws 20 items from the complete pool.
 
 ## Compatibility and Installation
 
-H5P GuessIt 1.9.4 requires H5P Core API 1.28. It has been tested successfully on
+H5P GuessIt 1.9.5 requires H5P Core API 1.28. It has been tested successfully on
 current WordPress and Moodle installations that support Core API 1.28.
 
 Current Lumi releases are not compatible because they do not yet support H5P
@@ -42,7 +42,7 @@ Core API 1.28. This limitation is expected and does not indicate a problem with
 the GuessIt package.
 
 The release asset is a library-only H5P package. Install
-`H5P.GuessIt-1.9.4.h5p` through the platform's H5P library administration
+`H5P.GuessIt-1.9.5.h5p` through the platform's H5P library administration
 interface. Do not import it as ordinary learner content.
 
 ## Development
@@ -61,13 +61,12 @@ npm run build
 Use `npm run watch` during local H5P development. Run the tests, lint check, and
 production build before packaging or publishing the library.
 
-### Existing ESLint Baseline
+### ESLint Configuration
 
-The current ESLint failures predate version 1.6.0. With the repository's
-`.eslintrc.json`, the baseline is 119 errors in `guessit-blanks.js`: 114
-indentation errors, four trailing-space errors, and one `no-undef` finding for
-`$content`. This baseline is intentionally deferred; `npm run lint` does not
-currently pass. Avoid broad formatting changes when addressing it.
+ESLint 10 uses the repository-local `eslint.config.mjs`, selected explicitly by
+`npm run lint`. The configuration preserves ES2020 modules, browser and Node
+globals, H5P globals, recommended rules, and the project's custom style rules.
+The legacy `.eslintrc.json` has been retired, and lint now passes.
 
 ## License
 

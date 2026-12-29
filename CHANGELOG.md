@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.5 - 2026-12-29
+
+### Fixed
+
+- Restored Wordle automatic focus advancement with mobile predictive keyboards
+  using per-field composition tracking, preserving accented letters and
+  preventing duplicate advancement after composition completes.
+- Preserved locked letters and deletion behaviour, with no Sentence-mode changes.
+
+### Maintenance
+
+- Updated development-only semver dependencies to patched versions 6.3.2 and
+  7.8.6, removing their unused cache dependencies.
+- Migrated ESLint 10 to a repository-local flat configuration and resolved six
+  lint findings without weakening rules or changing gameplay behaviour.
+- Added composition regression coverage and removed temporary keyboard diagnostics.
+
 ## 1.9.4 - 2026-08-21
 
 ### Improved
