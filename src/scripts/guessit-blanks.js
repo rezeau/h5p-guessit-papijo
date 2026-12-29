@@ -1,4 +1,3 @@
-/* global Set */
 const WordleUtils = require('./guessit-wordle-utils');
 const createWordleComposition = require('./guessit-wordle-composition');
 const ContentUtils = require('./guessit-content-utils');
@@ -928,7 +927,7 @@ H5P.GuessIt = (function ($, Question) {
           classes: 'h5p-guessit-okbutton',
           onClick: function () {
             let $usersentence = ($("#usersentence").val());
-            let acceptedWord = true;
+            let acceptedWord;
             $usersentence = WordleUtils.normalizeCanonicalWord($usersentence);
             acceptedWord = WordleUtils.isValidWordleWord($usersentence);
             if ($usersentence !== '' && acceptedWord) {

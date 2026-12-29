@@ -1,5 +1,4 @@
 'use strict';
-/* global Map, Set */
 
 const WESTERN_EUROPEAN_LETTER_PATTERN = /^[A-Za-zÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝŸŒàáâãäåæçèéêëìíîïñòóôõöøùúûüýÿœ]$/;
 

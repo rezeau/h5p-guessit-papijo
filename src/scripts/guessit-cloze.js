@@ -258,7 +258,7 @@ const WordleUtils = require('./guessit-wordle-utils');
       const eq = '=';
       const lw = '<';
       const gt = '>';
-      let i = 0;
+      let i;
 
       // TODO offer this in the parameters?
       // List of punctuation or weird characters (other than those in the diactitics list below) to "give" to the user.

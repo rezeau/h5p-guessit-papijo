@@ -1,4 +1,3 @@
-/* global WeakMap */
 const WordleUtils = require('./guessit-wordle-utils');
 
 /**
