@@ -1,5 +1,6 @@
 /* global Set */
 const WordleUtils = require('./guessit-wordle-utils');
+const createWordleComposition = require('./guessit-wordle-composition');
 const ContentUtils = require('./guessit-content-utils');
 const QuestionSelector = require('./guessit-question-selector');
 const SummaryUtils = require('./guessit-summary-utils');
@@ -1879,18 +1880,56 @@ H5P.GuessIt = (function ($, Question) {
       }
     });
 
+    if (self.params.wordle) {
+      self.wordleComposition = createWordleComposition({
+        editable: function (field) {
+          return self.$questions.eq(self.currentSentenceId)
+            .find('.h5p-text-input.wordle:enabled:not([readonly])').index(field) !== -1;
+        },
+        accepted: function () {
+          self.clearIncompleteAnswerWarning();
+          if (!self.wordListRejectedState) {
+            self.clearWordListValidationWarning();
+          }
+        },
+        advance: function (field) {
+          const $inputs = self.$questions.eq(self.currentSentenceId)
+            .find('.h5p-text-input.wordle:enabled:not([readonly])');
+          const index = $inputs.index(field);
+          let next = index + 1;
+          while (next < $inputs.length && $inputs.eq(next).val()) {
+            next++;
+          }
+          if (index !== -1 && next < $inputs.length) {
+            $inputs.eq(next).focus();
+          }
+        }
+      });
+    }
+
     // Set input fields.
     this.$questions.find('input').each(function (i) {
       let n = self.allClozes[i][1];
       let t = self.allClozes[i][2];
       self.clozes[i].setInput($(this), '', function () {
       }, n, t);
+      if (self.params.wordle) {
+        $(this).on('compositionstart', function () {
+          self.wordleComposition.start(this);
+        }).on('beforeinput', function (event) {
+          self.wordleComposition.beforeInput(this, event.originalEvent || event);
+        });
+      }
     }).on('input', function (event) {
       if (!(event.originalEvent && event.originalEvent.isComposing)) {
         self.clearIncompleteAnswerWarning();
       }
 
       if (self.params.wordle) {
+        if (self.wordleComposition &&
+          self.wordleComposition.input(this, event.originalEvent || event)) {
+          return;
+        }
         if (event.originalEvent && event.originalEvent.isComposing) {
           return;
         }
@@ -1900,7 +1939,7 @@ H5P.GuessIt = (function ($, Question) {
         }
         let $this = $(this);
         const $inputs = self.$questions.eq(self.currentSentenceId)
-          .find('.h5p-input-wrapper:not(.h5p-correct) .h5p-text-input.wordle');
+          .find('.h5p-text-input.wordle:enabled:not([readonly])');
         const letter = WordleUtils.normalizeInputLetter($this.val());
         if (!letter) {
           $this.val('');
@@ -1918,6 +1957,7 @@ H5P.GuessIt = (function ($, Question) {
       }
     }).on('compositionend', function () {
       if (self.params.wordle) {
+        self.wordleComposition.end(this);
         $(this).trigger('input');
       }
     }).keydown(function (event) {

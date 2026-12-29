@@ -345,6 +345,9 @@ const WordleUtils = require('./guessit-wordle-utils');
       // If Wordle accept only one character... or on keydown go to next input?
       if (wordle) {
         $input.attr("style", "text-transform: uppercase;");
+        $input.attr('autocorrect', 'off');
+        $input.attr('spellcheck', 'false');
+        $input.attr('inputmode', 'text');
         $input.addClass('wordle');
       }
 
